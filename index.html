@@ -1,1 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jet Database</title>
 
+<style>
+body{
+font-family:Arial;
+background:#0b0f1a;
+color:white;
+text-align:center;
+}
+
+input{
+padding:10px;
+width:250px;
+font-size:16px;
+}
+
+.result{
+border:1px solid gray;
+margin:10px;
+padding:10px;
+cursor:pointer;
+}
+
+#info{
+margin-top:20px;
+border-top:2px solid white;
+padding-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Jet Database</h1>
+
+<input id="search" placeholder="Search aircraft..." oninput="searchJet()">
+
+<div id="results"></div>
+<div id="info"></div>
+
+<script>
+
+const jets = [
+{
+name:"F-22 Raptor",
+role:"Air Superiority Fighter",
+country:"United States",
+speed:"Mach 2.25",
+stealth:"Yes",
+firstFlight:"1997",
+description:"A fifth generation stealth fighter designed for air dominance."
+}
+]
+
+function normalize(text){
+return text.toLowerCase().replace(/[^a-z0-9]/g,"")
+}
+
+function searchJet(){
+
+const query = normalize(document.getElementById("search").value)
+const resultsDiv = document.getElementById("results")
+
+resultsDiv.innerHTML=""
+
+jets.forEach(jet=>{
+
+const nameNormalized = normalize(jet.name)
+
+if(nameNormalized.includes(query) || query === ""){
+
+const div=document.createElement("div")
+div.className="result"
+div.innerText=jet.name
+
+div.onclick=()=>showInfo(jet)
+
+resultsDiv.appendChild(div)
+
+}
+
+})
+
+}
+
+function showInfo(jet){
+
+const info=document.getElementById("info")
+
+info.innerHTML=`
+<h2>${jet.name}</h2>
+<p><b>Role:</b> ${jet.role}</p>
+<p><b>Country:</b> ${jet.country}</p>
+<p><b>Top Speed:</b> ${jet.speed}</p>
+<p><b>Stealth:</b> ${jet.stealth}</p>
+<p><b>First Flight:</b> ${jet.firstFlight}</p>
+<p>${jet.description}</p>
+`
+
+}
+
+searchJet()
+
+</script>
+
+</body>
+</html>
